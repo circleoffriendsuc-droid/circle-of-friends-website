@@ -1,99 +1,108 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // 1. Netlify Form Handling via Background Fetch
-    const contactForm = document.getElementById('contact-form');
-    const contactSuccess = document.getElementById('contact-success');
-
-    if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const formData = new FormData(contactForm);
-
-            fetch("/", {
-                method: "POST",
-                headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                body: new URLSearchParams(formData).toString()
-            })
-            .then(() => {
-                contactForm.style.display = 'none';
-                contactSuccess.style.display = 'block';
-            })
-            .catch(error => {
-                alert("There was an issue sending your message. Please try again or call us directly.");
-                console.error("Form error:", error);
-            });
-        });
-    }
-
-    // 2. Interactive Gallery Lightbox & Slideshow
-    const galleryImages = Array.from(document.querySelectorAll('.gallery-grid img'));
-    const modal = document.getElementById('lightbox-modal');
-    const modalImg = document.getElementById('lightbox-img');
-
-    if (galleryImages.length > 0 && modal && modalImg) {
-        const closeBtn = document.querySelector('.lightbox-close');
-        const prevBtn = document.querySelector('.lightbox-prev');
-        const nextBtn = document.querySelector('.lightbox-next');
-        let currentIndex = 0;
-
-        function showImage(index) {
-            if (index < 0) {
-                currentIndex = galleryImages.length - 1;
-            } else if (index >= galleryImages.length) {
-                currentIndex = 0;
-            } else {
-                currentIndex = index;
-            }
-
-            modalImg.src = galleryImages[currentIndex].src;
-            modalImg.alt = galleryImages[currentIndex].alt;
-        }
-
-        // Add click listener to every gallery photo
-        galleryImages.forEach((img, index) => {
-            img.addEventListener('click', (e) => {
-                e.stopPropagation();
-                modal.style.display = 'flex';
-                showImage(index);
-            });
-        });
-
-        // Close button
-        if (closeBtn) {
-            closeBtn.addEventListener('click', () => {
-                modal.style.display = 'none';
-            });
-        }
-
-        // Navigation buttons
-        if (prevBtn) {
-            prevBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                showImage(currentIndex - 1);
-            });
-        }
-
-        if (nextBtn) {
-            nextBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                showImage(currentIndex + 1);
-            });
-        }
-
-        // Close when clicking outside the photo (dark overlay)
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.style.display = 'none';
-            }
-        });
-
-        // Keyboard arrow key navigation & Escape to close
-        document.addEventListener('keydown', (e) => {
-            if (modal.style.display === 'flex') {
-                if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
-                if (e.key === 'ArrowRight') showImage(currentIndex + 1);
-                if (e.key === 'Escape') modal.style.display = 'none';
-            }
-        });
-    }
+document.addEventListener("DOMContentLoaded", () => {
+  initializeNavigation();
+  initializeScrollReveals();
+  initializeContactForm();
 });
+
+function initializeNavigation() {
+  const menuToggle = document.querySelector("[data-menu-toggle]");
+  const navigation = document.querySelector("[data-site-nav]");
+  const backdrop = document.querySelector("[data-nav-backdrop]");
+
+  if (!menuToggle || !navigation || !backdrop) return;
+
+  const navigationLinks = Array.from(navigation.querySelectorAll("a[href]"));
+
+  function setExpanded(isExpanded, returnFocus = true) {
+    menuToggle.setAttribute("aria-expanded", String(isExpanded));
+    menuToggle.setAttribute("aria-label", isExpanded ? "Close navigation" : "Open navigation");
+    navigation.classList.toggle("is-open", isExpanded);
+    backdrop.hidden = !isExpanded;
+    document.body.classList.toggle("navigation-open", isExpanded);
+    navigation.inert = !isExpanded;
+
+    if (isExpanded) {
+      const currentLink = navigation.querySelector('[aria-current="page"]');
+      (currentLink || navigationLinks[0] || navigation).focus();
+    } else if (returnFocus) {
+      menuToggle.focus();
+    }
+  }
+
+  menuToggle.addEventListener("click", () => {
+    const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+    setExpanded(!isExpanded);
+  });
+
+  backdrop.addEventListener("click", () => setExpanded(false));
+  navigationLinks.forEach((link) => {
+    link.addEventListener("click", () => setExpanded(false, false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (menuToggle.getAttribute("aria-expanded") !== "true") return;
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setExpanded(false);
+      return;
+    }
+
+    if (event.key !== "Tab" || navigationLinks.length === 0) return;
+
+    const firstLink = navigationLinks[0];
+    const lastLink = navigationLinks[navigationLinks.length - 1];
+    if (event.shiftKey && document.activeElement === firstLink) {
+      event.preventDefault();
+      lastLink.focus();
+    } else if (!event.shiftKey && document.activeElement === lastLink) {
+      event.preventDefault();
+      firstLink.focus();
+    }
+  });
+
+  setExpanded(false, false);
+}
+
+function initializeScrollReveals() {
+  const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      currentObserver.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+
+  revealItems.forEach((item) => observer.observe(item));
+}
+
+function initializeContactForm() {
+  const contactForm = document.querySelector("#contact-form");
+  if (!contactForm) return;
+
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  const status = document.querySelector("#contact-form-status");
+  if (!submitButton || !status) return;
+
+  const originalButtonText = submitButton.textContent;
+
+  contactForm.addEventListener("submit", () => {
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending…";
+    status.textContent = "Sending your message. Please wait.";
+  });
+
+  window.addEventListener("pageshow", () => {
+    submitButton.disabled = false;
+    submitButton.textContent = originalButtonText;
+    status.textContent = "";
+  });
+}
