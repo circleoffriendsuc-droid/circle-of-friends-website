@@ -1059,8 +1059,13 @@
   }
 
   .public-site .home-hero {
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.85fr);
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    gap: clamp(1rem, 3vw, 2rem);
+  }
+
+  .public-site .home-hero-image {
+    min-width: 0;
+    min-height: 0;
   }
 }
 
@@ -1071,11 +1076,11 @@
 
   .public-site .home-hero {
     min-height: initial;
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.85fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
   }
 
   .public-site .home-hero-image {
-    min-height: 250px;
+    min-height: 0;
   }
 
   .public-site .card-grid {
@@ -1093,6 +1098,18 @@
   .public-site .footer-inner {
     grid-template-columns: 1fr;
     gap: 0.35rem;
+  }
+
+  .public-site .home-cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+  }
+
+  .public-site .home-cta .button-light {
+    justify-self: start;
+    max-width: 100%;
   }
 }
 
@@ -1132,7 +1149,7 @@
   }
 
   .public-site .home-hero-image {
-    min-height: 260px;
+    min-height: 0;
     aspect-ratio: 1.18 / 1;
     border-radius: 1.2rem 1.2rem 1.2rem 3.5rem;
   }
@@ -1167,8 +1184,8 @@
 
   .public-site .home-cta {
     margin-bottom: 3.5rem;
+    display: grid;
     grid-template-columns: 1fr;
-    gap: 0.35rem;
     gap: 1.3rem;
   }
 
