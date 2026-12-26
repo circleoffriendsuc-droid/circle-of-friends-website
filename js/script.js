@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   initializeNavigation();
+  initializeWhatsAppChooser();
   initializeScrollReveals();
   initializeContactForm();
   initializeSearchBranding();
@@ -106,6 +107,47 @@ function initializeNavigation() {
   });
 
   setExpanded(false, false);
+}
+
+function initializeWhatsAppChooser() {
+  const widget = document.querySelector(".whatsapp-widget");
+  const toggle = widget?.querySelector(".whatsapp-float");
+  const options = widget?.querySelector(".whatsapp-options");
+
+  if (!widget || !toggle || !options) return;
+
+  function setExpanded(isExpanded, returnFocus = false) {
+    toggle.setAttribute("aria-expanded", String(isExpanded));
+    options.hidden = !isExpanded;
+    if (!isExpanded && returnFocus) toggle.focus();
+  }
+
+  toggle.addEventListener("click", () => {
+    const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+    setExpanded(!isExpanded);
+  });
+
+  options.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a[href]")) {
+      setExpanded(false, true);
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (
+      toggle.getAttribute("aria-expanded") === "true" &&
+      event.target instanceof Node &&
+      !widget.contains(event.target)
+    ) {
+      setExpanded(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || toggle.getAttribute("aria-expanded") !== "true") return;
+    event.preventDefault();
+    setExpanded(false, true);
+  });
 }
 
 function initializeScrollReveals() {
