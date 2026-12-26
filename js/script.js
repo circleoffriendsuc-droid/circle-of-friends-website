@@ -7,24 +7,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function initializeSearchBranding() {
   const organizationName = "Circle of Friends Upliftment Centre";
-  const canonicalPath = window.location.pathname === "/index.html"
+  const pagePath = window.location.pathname === "/index.html"
     ? "/"
     : window.location.pathname;
-  const canonicalUrl = new URL(canonicalPath, window.location.origin).href;
+  const pageUrl = new URL(pagePath, window.location.origin).href;
   const logoUrl = new URL("/assets/images/logo.jpeg", window.location.origin).href;
   const description = document.querySelector('meta[name="description"]')?.content || organizationName;
 
-  let canonicalLink = document.querySelector('link[rel="canonical"]');
-  if (!canonicalLink) {
-    canonicalLink = document.createElement("link");
-    canonicalLink.rel = "canonical";
-    document.head.append(canonicalLink);
-  }
-  canonicalLink.href = canonicalUrl;
-
   const openGraph = {
     "og:type": "website",
-    "og:url": canonicalUrl,
+    "og:url": pageUrl,
     "og:title": document.title,
     "og:description": description,
     "og:image": logoUrl
@@ -54,41 +46,6 @@ function initializeSearchBranding() {
     }
     meta.content = content;
   });
-
-  if (canonicalPath !== "/" && !canonicalPath.endsWith("/index.html")) return;
-
-  const organizationId = `${window.location.origin}/#organization`;
-  const websiteId = `${window.location.origin}/#website`;
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": organizationId,
-        name: organizationName,
-        alternateName: "COFUC",
-        url: `${window.location.origin}/`,
-        logo: {
-          "@type": "ImageObject",
-          url: logoUrl,
-          width: 640,
-          height: 640
-        }
-      },
-      {
-        "@type": "WebSite",
-        "@id": websiteId,
-        url: `${window.location.origin}/`,
-        name: organizationName,
-        alternateName: "COFUC",
-        publisher: { "@id": organizationId }
-      }
-    ]
-  };
-  const schema = document.createElement("script");
-  schema.type = "application/ld+json";
-  schema.textContent = JSON.stringify(structuredData);
-  document.head.append(schema);
 }
 
 function initializeNavigation() {
