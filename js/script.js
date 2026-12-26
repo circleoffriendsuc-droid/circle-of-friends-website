@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  initializeNavigation();
   initializeWhatsAppChooser();
   initializeScrollReveals();
   initializeContactForm();
@@ -47,66 +46,6 @@ function initializeSearchBranding() {
     }
     meta.content = content;
   });
-}
-
-function initializeNavigation() {
-  const menuToggle = document.querySelector("[data-menu-toggle]");
-  const navigation = document.querySelector("[data-site-nav]");
-  const backdrop = document.querySelector("[data-nav-backdrop]");
-
-  if (!menuToggle || !navigation || !backdrop) return;
-
-  const navigationLinks = Array.from(navigation.querySelectorAll("a[href]"));
-
-  function setExpanded(isExpanded, returnFocus = true) {
-    menuToggle.setAttribute("aria-expanded", String(isExpanded));
-    menuToggle.setAttribute("aria-label", isExpanded ? "Close navigation" : "Open navigation");
-    navigation.classList.toggle("is-open", isExpanded);
-    backdrop.hidden = !isExpanded;
-    document.body.classList.toggle("navigation-open", isExpanded);
-    navigation.inert = !isExpanded;
-
-    if (isExpanded) {
-      const currentLink = navigation.querySelector('[aria-current="page"]');
-      (currentLink || navigationLinks[0] || navigation).focus();
-    } else if (returnFocus) {
-      menuToggle.focus();
-    }
-  }
-
-  menuToggle.addEventListener("click", () => {
-    const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-    setExpanded(!isExpanded);
-  });
-
-  backdrop.addEventListener("click", () => setExpanded(false));
-  navigationLinks.forEach((link) => {
-    link.addEventListener("click", () => setExpanded(false, false));
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (menuToggle.getAttribute("aria-expanded") !== "true") return;
-
-    if (event.key === "Escape") {
-      event.preventDefault();
-      setExpanded(false);
-      return;
-    }
-
-    if (event.key !== "Tab" || navigationLinks.length === 0) return;
-
-    const firstLink = navigationLinks[0];
-    const lastLink = navigationLinks[navigationLinks.length - 1];
-    if (event.shiftKey && document.activeElement === firstLink) {
-      event.preventDefault();
-      lastLink.focus();
-    } else if (!event.shiftKey && document.activeElement === lastLink) {
-      event.preventDefault();
-      firstLink.focus();
-    }
-  });
-
-  setExpanded(false, false);
 }
 
 function initializeWhatsAppChooser() {
