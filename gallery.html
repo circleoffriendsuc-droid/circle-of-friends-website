@@ -8,8 +8,8 @@
   <meta property="og:site_name" content="Circle of Friends Upliftment Centre">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon.png">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/images/favicon.png">
-  <title>Photo Gallery | Circle of Friends Upliftment Centre</title>
-  <meta name="description" content="Moments from the activities and community at Circle of Friends Upliftment Centre.">
+  <title>Gallery | Circle of Friends Upliftment Centre</title>
+  <meta name="description" content="Photos and videos from activities and community life at Circle of Friends Upliftment Centre.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -28,16 +28,26 @@
   <main id="main-content">
     <section class="page-hero">
       <p class="eyebrow">Life at the centre</p>
-      <h1>Photo gallery</h1>
-      <p>Click on any photo below to open full-screen view. Use arrow keys or swipe on mobile to navigate.</p>
+      <h1>Gallery</h1>
+      <p>Browse photos from life at the centre, or switch to videos to watch and share more moments.</p>
     </section>
     <div class="content-wrap">
       <section class="content-section gallery-section" aria-labelledby="gallery-title">
         <div class="section-heading" data-reveal><p class="eyebrow">Shared moments</p><h2 id="gallery-title">Programme activities &amp; moments</h2></div>
-        <div class="gallery-filters" id="galleryFilters" aria-label="Filter gallery by category" hidden></div>
-        <p class="gallery-status" id="galleryStatus" role="status" aria-live="polite">Loading gallery…</p>
-        <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
-        <button class="button button-outline gallery-load-more" id="galleryLoadMore" type="button" hidden>Load more photos</button>
+        <div class="gallery-tabs" role="tablist" aria-label="Gallery type">
+          <button class="gallery-tab" id="photosTab" type="button" role="tab" aria-selected="true" aria-controls="photosPanel" tabindex="0" data-gallery-tab="photos">Photos</button>
+          <button class="gallery-tab" id="videosTab" type="button" role="tab" aria-selected="false" aria-controls="videosPanel" tabindex="-1" data-gallery-tab="videos">Videos</button>
+        </div>
+        <section class="gallery-panel" id="photosPanel" role="tabpanel" aria-labelledby="photosTab" tabindex="0">
+          <div class="gallery-filters" id="galleryFilters" aria-label="Filter gallery by category" hidden></div>
+          <p class="gallery-status" id="galleryStatus" role="status" aria-live="polite">Loading gallery…</p>
+          <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
+          <button class="button button-outline gallery-load-more" id="galleryLoadMore" type="button" hidden>Load more photos</button>
+        </section>
+        <section class="gallery-panel" id="videosPanel" role="tabpanel" aria-labelledby="videosTab" tabindex="0" hidden>
+          <p class="gallery-status" id="videoStatus" role="status" aria-live="polite">Loading videos…</p>
+          <div class="video-grid" id="videoGrid"></div>
+        </section>
       </section>
     </div>
   </main>

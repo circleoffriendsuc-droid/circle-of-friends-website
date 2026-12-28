@@ -11,7 +11,7 @@ collections:
     label: "Gallery Management"
     files:
       - file: "data/gallery.json"
-        label: "Photo Gallery"
+        label: "Gallery"
         name: "gallery_data"
         fields:
           - label: "Photos"
@@ -21,3 +21,12 @@ collections:
             fields:
               - { label: "Image", name: "image", widget: "image" }
               - { label: "Description / Alt Text", name: "alt", widget: "string", required: false }
+          - label: "Videos"
+            name: "videos"
+            widget: "list"
+            summary: "{{fields.title}}"
+            required: false
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text", required: false }
+              - { label: "YouTube link", name: "youtubeUrl", widget: "string", hint: "Paste a YouTube watch link or youtu.be link. Unlisted videos can be watched by anyone who has the link." }
