@@ -420,101 +420,63 @@
       "image": "/assets/images/COFUC Sabria's Breakfast_01.jpeg",
       "alt": "COFUC's Breakfast at Sabria's 2026"
     },
-     {
+    {
       "image": "/assets/images/COFUC Sabria's Breakfast_02.jpeg",
       "alt": "COFUC's Breakfast at Sabria's 2026"
     },
-     {
+    {
       "image": "/assets/images/COFUC Sabria's Breakfast_03.jpeg",
       "alt": "COFUC's Breakfast at Sabria's 2026"
     },
-     {
+    {
       "image": "/assets/images/COFUC Sabria's Breakfast_04.jpeg",
       "alt": "COFUC's Breakfast at Sabria's 2026"
     },
-     {
+    {
       "image": "/assets/images/COFUC Sabria's Breakfast_05.jpeg",
       "alt": "COFUC's Breakfast at Sabria's 2026"
     },
-     {
+    {
       "image": "/assets/images/COFUC Sabria's Breakfast_06.jpeg",
       "alt": "COFUC's Breakfast at Sabria's 2026"
     },
-     {
+    {
       "image": "/assets/images/COFUC Sabria's Breakfast_07.jpeg",
       "alt": "COFUC's Breakfast at Sabria's 2026"
     },
-     {
+    {
       "image": "/assets/images/COFUC Sabria's Breakfast_08.jpeg",
       "alt": "COFUC's Breakfast at Sabria's 2026"
     },
-     {
+    {
       "image": "/assets/images/COFUC Sabria's Breakfast_09.jpeg",
       "alt": "COFUC's Breakfast at Sabria's 2026"
     },
-     {
+    {
       "image": "/assets/images/COFUC Sabria's Breakfast_10.jpeg",
       "alt": "COFUC's Breakfast at Sabria's 2026"
     },
-     {
+    {
       "image": "/assets/images/COFUC Sabria's Breakfast_11.jpeg",
       "alt": "COFUC's Breakfast at Sabria's 2026"
     },
-     {
+    {
       "image": "/assets/images/COFUC Sabria's Breakfast_12.jpeg",
       "alt": "COFUC's Breakfast at Sabria's 2026"
     },
-     {
+    {
       "image": "/assets/images/COFUC Sabria's Breakfast_13.jpeg",
       "alt": "COFUC's Breakfast at Sabria's 2026"
     }
-
-
-
-
-
-    
-    
-  
-
-
-
-
-
-
-
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
   ],
-  "videos": []
+  "videos": [
+    {
+      "title": "COFUC's 2026 in-house Christmas celebration_V1",
+      "youtubeUrl": "https://youtu.be/Eu_wGc01CmQ"
+    },
+    {
+      "title": "COFUC's 2026 in-house Christmas celebration_V2",
+      "youtubeUrl": "https://youtube.com/shorts/0w1ZnImG7Zs"
+    }
+  ]
 }
